@@ -1,0 +1,1158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe For Mintu ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#fff2f7,#eee5ff);
+  color: #79536f;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 75px 20px;
+  text-align: center;
+  scroll-margin-top: 85px;
+}
+
+h1 {
+  font-size: clamp(42px,9vw,80px);
+  color: #a65f91;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #a15e8c;
+  font-size: clamp(26px,5vw,38px);
+  margin-bottom: 20px;
+}
+
+h3 { color: #a15e8c; margin-bottom: 12px; }
+
+p { line-height: 1.9; }
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: Georgia,serif;
+  font-size: 15px;
+  padding: 14px 27px;
+  border-radius: 30px;
+  background: #bd83a7;
+  color: white;
+  margin: 12px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #98577e;
+  transform: translateY(-3px);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px 6px;
+  box-shadow: 0 3px 15px #b98eae22;
+}
+
+nav a {
+  text-decoration: none;
+  color: #a15e8c;
+  padding: 10px 11px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+nav a:hover { background: #f7dfec; }
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 10% 10%,#f8d5e8,transparent 45%),
+    radial-gradient(circle at 90% 90%,#dcd0f7,transparent 45%),
+    linear-gradient(135deg,#fff0f6,#eee5ff);
+}
+
+.hero p { max-width: 500px; }
+
+.eyebrow {
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #a15e8c;
+}
+
+.card {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 28px;
+  background: #ffffffd9;
+  border: 1px solid #f1d7e7;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #bd83a722;
+}
+
+#timer {
+  font-size: clamp(22px,5vw,34px);
+  color: #a15e8c;
+  line-height: 1.8;
+  margin: 20px;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  max-width: 950px;
+  margin: 35px auto;
+}
+
+.photo {
+  width: 220px;
+  padding: 10px 10px 18px;
+  background: white;
+  box-shadow: 0 7px 20px #b98eae44;
+  transform: rotate(-3deg);
+  transition: .3s;
+}
+
+.photo:nth-child(even) { transform: rotate(3deg); }
+.photo:hover { transform: rotate(0) scale(1.05); }
+
+.photo img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.photo p { padding-top: 12px; }
+
+.timeline {
+  max-width: 550px;
+  margin: 35px auto;
+  border-left: 3px solid #d9a1c1;
+  text-align: left;
+  padding-left: 25px;
+}
+
+.memory {
+  background: white;
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #bd83a722;
+}
+
+#letterBox {
+  display: none;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PASSWORD */
+
+.lock-section { background: #f9eaf3; }
+
+.lock-card {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  background: #ffffffd9;
+  border: 1px solid #e8c5dc;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #b77c9f33;
+}
+
+.lock-icon { font-size: 65px; }
+
+.password-input {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid #d9a1c1;
+  border-radius: 25px;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+  background: #fff8fc;
+  color: #79536f;
+}
+
+#errorMessage { color: #c34f77; min-height: 25px; }
+
+#secretContent {
+  display: none;
+  animation: appear 1s ease;
+}
+
+/* ANIMATED GIFT BOX */
+
+.gift-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.gift-box {
+  position: relative;
+  width: 150px;
+  height: 125px;
+  margin-top: 65px;
+  cursor: pointer;
+}
+
+.gift-base {
+  position: absolute;
+  width: 150px;
+  height: 100px;
+  bottom: 0;
+  background: #d989b2;
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: 0 10px 20px #b77c9f55;
+}
+
+.gift-base::before {
+  content: "";
+  position: absolute;
+  left: 60px;
+  width: 30px;
+  height: 100%;
+  background: #ffe3a9;
+}
+
+.gift-lid {
+  position: absolute;
+  width: 170px;
+  height: 32px;
+  top: 0;
+  left: -10px;
+  background: #c875a0;
+  border-radius: 7px;
+  transform-origin: left bottom;
+  transition: .8s;
+  z-index: 3;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 70px;
+  width: 30px;
+  height: 32px;
+  background: #ffe3a9;
+}
+
+.gift-bow {
+  position: absolute;
+  width: 60px;
+  height: 35px;
+  top: -35px;
+  left: 45px;
+  z-index: 4;
+  transition: .8s;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 25px;
+  border: 8px solid #ffe3a9;
+  border-radius: 50%;
+}
+
+.gift-bow::before { left: 0; transform: rotate(25deg); }
+.gift-bow::after { right: 0; transform: rotate(-25deg); }
+
+.gift-box.open .gift-lid {
+  transform: translate(-35px,-65px) rotate(-30deg);
+}
+
+.gift-box.open .gift-bow {
+  transform: translateY(-75px) rotate(30deg);
+}
+
+.gift-message {
+  display: none;
+  margin-top: 35px;
+  animation: appear 1s ease;
+  line-height: 2;
+  font-size: 17px;
+}
+
+.gift-box.open + .gift-message { display: block; }
+
+/* CAKE */
+
+.cake { font-size: 105px; margin: 25px; }
+
+/* CONFETTI CANVAS */
+
+#celebrationCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #d88bb2;
+  pointer-events: none;
+  z-index: 50;
+  animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* HIDDEN SECRET PAGE */
+
+#hiddenPage {
+  display: none;
+  min-height: 85vh;
+  background:
+    radial-gradient(circle at top,#e9d6fa,transparent 60%),
+    linear-gradient(135deg,#fff0f6,#e9ddfa);
+}
+
+.secret-star {
+  background: transparent;
+  color: #b77c9f;
+  font-size: 25px;
+  padding: 8px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f2deec;
+}
+
+@media(max-width:600px) {
+  nav { gap: 2px; }
+  nav a { font-size: 11px; padding: 8px; }
+  section { padding: 55px 15px; }
+  .photo { width: 43%; }
+  .photo img { height: 155px; }
+  .card { padding: 22px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="celebrationCanvas"></canvas>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#home">Home ♡</a>
+  <a href="#countdown">Countdown ⏳</a>
+  <a href="#gallery">Memories 📸</a>
+  <a href="#timeline">Timeline 🌷</a>
+  <a href="#letter">Letter 💌</a>
+  <a href="#special">Special ✨</a>
+  <a href="#secret">Secret 🔐</a>
+  <a href="#gift">Gift 🎁</a>
+  <a href="#celebration">Cake 🎂</a>
+  <a href="#wishes">Wishes 🌙</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+  <p class="eyebrow">
+    ✧ A LITTLE UNIVERSE MADE FOR SOMEONE SPECIAL ✧
+  </p>
+
+  <h1>Dear Motuu❤️ ♡</h1>
+
+  <p>
+    Some people make ordinary days feel magical.
+    This little corner of the internet is made
+    especially to celebrate you.
+  </p>
+
+  <button onclick="goTo('countdown')">
+    Open Your Surprise ✨
+  </button>
+
+  <p style="margin-top:40px">
+    Scroll down for a little magic ↓
+  </p>
+
+  <button class="secret-star"
+    onclick="revealHiddenPage()"
+    title="A tiny hidden surprise">
+    ✧
+  </button>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section id="countdown">
+
+  <h2>Something Beautiful Is Coming 🌸</h2>
+  <p>Counting every moment until your special day...</p>
+
+  <div class="card">
+    <h3>December 16, 2026</h3>
+    <div id="timer">Loading...</div>
+    <p>Every second brings us closer! ♡</p>
+  </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section style="background:#f9eaf3">
+
+  <h2>A Melody For You 🎵</h2>
+  <p>A little music to make this moment sweeter.</p>
+
+  <audio id="music" src="Audio/Audio.mpeg" loop></audio>
+
+  <button onclick="toggleMusic()" id="musicBtn">
+    ▶ Play Music
+  </button>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <h2>Our Little Gallery 📸</h2>
+  <p>Little moments, beautiful memories.</p>
+
+  <div class="gallery">
+
+    <div class="photo">
+      <img src="images/us1.jpeg" alt="Memory one">
+      <p>A beautiful moment ♡</p>
+    </div>
+
+    <div class="photo">
+      <img src="images/us2.jpeg" alt="Memory two">
+      <p>One to remember ✨</p>
+    </div>
+
+    <div class="photo">
+      <img src="images/us3.jpeg" alt="Memory three">
+      <p>Forever special 🌸</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section id="timeline" style="background:#f9eaf3">
+
+  <h2>Our Little Memory Lane 🌷</h2>
+
+  <div class="timeline">
+
+    <div class="memory">
+      <h3>🌸 The Beginning</h3>
+      <p>Write your first special memory here.</p>
+    </div>
+
+    <div class="memory">
+      <h3>💗 A Favourite Memory</h3>
+      <p>Write about your favourite moment together.</p>
+    </div>
+
+    <div class="memory">
+      <h3>✨ Beautiful Conversations</h3>
+      <p>For all the laughter and little things.</p>
+    </div>
+
+    <div class="memory">
+      <h3>🦋 More Memories Ahead</h3>
+      <p>Here's to many more beautiful moments.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+  <h2>A Letter For Motuu❤️ 💌</h2>
+  <p>There is something I wanted you to read...</p>
+
+  <button onclick="openLetter()">Open Your Letter ♡</button>
+
+  <div class="card" id="letterBox">
+
+    <h2>Dear Mintu,</h2>
+
+    <p>
+      Happy Birthday to someone truly special! ♡
+
+      <br><br>
+
+      I hope this new chapter brings you endless
+      happiness, beautiful opportunities and
+      countless reasons to smile.
+
+      <br><br>
+
+      May all your little dreams find their way
+      into reality. Never stop being the wonderful
+      person you are.
+
+      <br><br>
+
+      Thank you for being a beautiful part
+      of this world.
+
+      <br><br>
+
+      With lots of love and warm wishes,
+
+      <br><br>
+
+      Someone who wishes you the best ♡
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SPECIAL -->
+
+<section id="special" style="background:#f9eaf3">
+
+  <h2>Why You're So Special ✨</h2>
+
+  <div class="card">
+    <h3>01. Your Smile 🌸</h3>
+    <p>It makes ordinary moments brighter.</p>
+  </div>
+
+  <div class="card">
+    <h3>02. Your Personality 💗</h3>
+    <p>There is something unique about you.</p>
+  </div>
+
+  <div class="card">
+    <h3>03. Your Kindness 🦋</h3>
+    <p>The little things you do matter.</p>
+  </div>
+
+  <div class="card">
+    <h3>04. Simply Being You 🌷</h3>
+    <p>You deserve to be celebrated.</p>
+  </div>
+
+</section>
+
+<!-- PASSWORD PROTECTED SURPRISE -->
+
+<section id="secret" style="background:#f9eaf3">
+
+  <h2>A Secret Surprise For You 🔐</h2>
+  <p>One more surprise is waiting for you...</p>
+
+  <div class="lock-card" id="lockedCard">
+
+    <div class="lock-icon">🔒💌</div>
+
+    <h3>Only For Mintu ♡</h3>
+
+    <p>Enter the secret password to unlock your surprise.</p>
+
+    <form onsubmit="unlockSurprise(event)">
+
+      <input
+        type="password"
+        id="passwordInput"
+        class="password-input"
+        placeholder="Enter secret password"
+        autocomplete="off"
+        required
+      >
+
+      <button type="submit">Unlock My Surprise ♡</button>
+
+    </form>
+
+    <p id="errorMessage" aria-live="polite"></p>
+
+  </div>
+
+  <div class="card" id="secretContent">
+
+    <div style="font-size:65px">💖✨💖</div>
+
+    <h2>You Unlocked It, Mintu!</h2>
+
+    <p>
+      Surprise! You found the little secret
+      hidden just for you.
+
+      <br><br>
+
+      If I could wrap up all the happiness
+      in the world and give it to you,
+      I would.
+
+      <br><br>
+
+      May your life be filled with beautiful
+      surprises, lovely memories and endless smiles.
+
+      <br><br>
+
+      Happy Birthday, Mintu! ♡
+    </p>
+
+    <button onclick="goTo('gift')">Find Your Gift 🎁</button>
+
+  </div>
+
+</section>
+
+<!-- ANIMATED GIFT BOX -->
+
+<section id="gift">
+
+  <h2>A Little Gift For You 🎁</h2>
+
+  <p>Something special is waiting inside this box.</p>
+
+  <div class="card">
+
+    <div class="gift-area">
+
+      <div class="gift-box" id="giftBox"
+        onclick="openGift()"
+        role="button"
+        tabindex="0"
+        aria-label="Open birthday gift">
+
+        <div class="gift-bow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+
+      </div>
+
+      <div class="gift-message" id="giftMessage">
+
+        <h2>Surprise, Motuu❤️ 💝</h2>
+
+        <p>
+          Your gift is a little reminder that
+          you deserve beautiful things,
+          wonderful moments and endless happiness.
+
+          <br><br>
+
+          Keep smiling and keep shining! ♡
+        </p>
+
+      </div>
+
+    </div>
+
+    <button onclick="openGift()">
+      Open Your Gift ✨
+    </button>
+
+  </div>
+
+</section>
+
+<!-- CAKE AND CONFETTI -->
+
+<section id="celebration" style="background:#f9eaf3">
+
+  <h2>Let's Celebrate Motuu❤️! 🎂</h2>
+
+  <div class="card">
+
+    <p>Close your eyes and make a wish!</p>
+
+    <div class="cake" id="cake">🎂</div>
+
+    <p id="cakeText">Your birthday wish is waiting...</p>
+
+    <button onclick="blowCandles()">
+      Blow The Candles ✨
+    </button>
+
+    <button onclick="startCelebration()">
+      Celebrate With Confetti 🎉
+    </button>
+
+  </div>
+
+</section>
+
+<!-- WISHES -->
+
+<section id="wishes">
+
+  <h2>A Little Wish For You 🌙</h2>
+
+  <div class="card">
+
+    <h3>Dear Motuu❤️ ♡</h3>
+
+    <p>
+      May your new year of life be filled
+      with unexpected happiness.
+
+      <br><br>
+
+      May you achieve the dreams you
+      sometimes keep to yourself.
+
+      <br><br>
+
+      May you find beauty in every new beginning.
+
+      <br><br>
+
+      May life always give you reasons to smile.
+
+      <br><br>
+
+      Keep shining, Motuu❤️
+
+      <br><br>
+
+      Happy Birthday! 🎀
+    </p>
+
+  </div>
+
+  <button onclick="goTo('home')">
+    Back To The Beginning ♡
+  </button>
+
+</section>
+
+<!-- HIDDEN SECRET PAGE -->
+
+<section id="hiddenPage">
+
+  <h1>A Secret Little Place 🌙</h1>
+
+  <div class="card">
+
+    <div style="font-size:65px">🌌💗</div>
+
+    <h2>You Found The Hidden Page!</h2>
+
+    <p>
+      Not everyone finds this little corner.
+
+      <br><br>
+
+      But you did!
+
+      <br><br>
+
+      Mintu, here's a little reminder:
+      you are one of a kind.
+
+      <br><br>
+
+      I hope your life is always full of
+      stars, sunshine, laughter and love.
+
+      <br><br>
+
+      This page is just a tiny secret
+      made to make you smile.
+
+      <br><br>
+
+      Sending you a universe of good wishes! ♡
+    </p>
+
+    <button onclick="startCelebration()">
+      Make This Moment Magical ✨
+    </button>
+
+  </div>
+
+  <button onclick="hideHiddenPage()">
+    Return To Birthday Website ♡
+  </button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>Made Especially For Motuu❤️ ♡</h2>
+
+  <p>A little website. A lot of beautiful wishes.</p>
+
+  <p>Happy Birthday! 🌷</p>
+
+  <p style="font-size:12px;margin-top:15px">
+    Find the tiny star on the home page for a secret ✧
+  </p>
+
+</footer>
+
+
+<script>
+
+// CHANGE PASSWORD HERE
+
+const SECRET_PASSWORD = "Motuu05";
+
+
+// NAVIGATION
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+// COUNTDOWN
+
+const birthday = new Date(2026, 11, 16, 0, 0, 0);
+
+function updateCountdown() {
+
+  const difference = birthday - new Date();
+  const timer = document.getElementById("timer");
+
+  if (difference <= 0) {
+    timer.innerHTML = "🎉 Happy Birthday, Mintu! ♡";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(difference / 3600000) % 24;
+  const minutes = Math.floor(difference / 60000) % 60;
+  const seconds = Math.floor(difference / 1000) % 60;
+
+  timer.innerHTML =
+    `${days} Days<br>
+     ${hours} Hours :
+     ${minutes} Minutes :
+     ${seconds} Seconds`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// MUSIC
+
+function toggleMusic() {
+
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicBtn");
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      button.innerHTML = "⏸ Pause Music";
+    }).catch(() => {
+      button.innerHTML = "▶ Try Again";
+    });
+
+  } else {
+
+    music.pause();
+    button.innerHTML = "▶ Play Music";
+
+  }
+}
+
+
+// LETTER
+
+function openLetter() {
+
+  const letter = document.getElementById("letterBox");
+
+  letter.style.display = "block";
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+
+// PASSWORD
+
+function unlockSurprise(event) {
+
+  event.preventDefault();
+
+  const entered =
+    document.getElementById("passwordInput").value;
+
+  const error =
+    document.getElementById("errorMessage");
+
+  if (entered === SECRET_PASSWORD) {
+
+    document.getElementById("lockedCard").style.display = "none";
+
+    document.getElementById("secretContent").style.display = "block";
+
+    error.innerHTML = "";
+
+    startCelebration();
+
+    document.getElementById("secretContent").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } else {
+
+    error.innerHTML =
+      "Oops! Wrong password. Try again, Motuu❤️ ♡";
+
+    document.getElementById("passwordInput").value = "";
+
+  }
+}
+
+
+// GIFT BOX ANIMATION
+
+function openGift() {
+
+  const box = document.getElementById("giftBox");
+
+  box.classList.add("open");
+
+  document.getElementById("giftMessage").style.display = "block";
+
+  startCelebration();
+
+}
+
+document.getElementById("giftBox").addEventListener("keydown", function(event) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openGift();
+  }
+});
+
+
+// CAKE
+
+function blowCandles() {
+
+  document.getElementById("cake").innerHTML = "🍰";
+
+  document.getElementById("cakeText").innerHTML =
+    "✨ Wish made! May all your dreams come true, Mintu! ♡";
+
+  startCelebration();
+
+}
+
+
+// CONFETTI AND FIREWORKS
+
+const canvas = document.getElementById("celebrationCanvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function burst(x, y) {
+
+  const colors = [
+    "#f5a6c9",
+    "#c5a3ed",
+    "#ffe3a9",
+    "#ffffff",
+    "#d989b2",
+    "#a88bdc"
+  ];
+
+  for (let i = 0; i < 75; i++) {
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 6;
+
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 3 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 100,
+      gravity: 0.08
+    });
+
+  }
+}
+
+function animateConfetti() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p) => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 100);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+
+  });
+
+  particles = particles.filter(p => p.life > 0);
+
+  ctx.globalAlpha = 1;
+
+  if (particles.length > 0) {
+    requestAnimationFrame(animateConfetti);
+  } else {
+    animationRunning = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function startCelebration() {
+
+  burst(canvas.width * 0.25, canvas.height * 0.35);
+  burst(canvas.width * 0.75, canvas.height * 0.35);
+  burst(canvas.width * 0.5, canvas.height * 0.2);
+
+  if (!animationRunning) {
+    animationRunning = true;
+    requestAnimationFrame(animateConfetti);
+  }
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = ["♡", "♥", "✧", "✨"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+
+}
+
+setInterval(createHeart, 1200);
+
+
+// HIDDEN PAGE
+
+function revealHiddenPage() {
+
+  const page = document.getElementById("hiddenPage");
+
+  page.style.display = "block";
+
+  page.scrollIntoView({
+    behavior: "smooth"
+  });
+
+  startCelebration();
+
+}
+
+function hideHiddenPage() {
+
+  document.getElementById("hiddenPage").style.display = "none";
+
+  goTo("home");
+
+}
+
+</script>
+
+</body>
+</html>
